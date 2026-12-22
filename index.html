@@ -1045,6 +1045,89 @@
     return text;
   }
 
+  // ================= ভিজিটর IP, লোকেশন ও ডিভাইস ইনফো =================
+  const VISITOR_INFO_KEY = "be_visitor_geo_v1";
+  let visitorGeo = null;
+  let geoPromise = null;
+
+  try {
+    const cached = sessionStorage.getItem(VISITOR_INFO_KEY);
+    if (cached) visitorGeo = JSON.parse(cached);
+  } catch {}
+
+  function getDeviceDetails() {
+    const ua = navigator.userAgent || "";
+    let os = "Unknown OS";
+    const androidMatch = ua.match(/Android\s+([\d.]+)/i);
+    const iosMatch = ua.match(/OS\s+([\d_]+)\s+like\s+Mac/i);
+
+    if (androidMatch) os = "Android " + androidMatch[1].split(".")[0];
+    else if (iosMatch) os = "iOS " + iosMatch[1].split("_")[0];
+    else if (/Windows NT 10/i.test(ua)) os = "Windows 10/11";
+    else if (/Windows/i.test(ua)) os = "Windows";
+    else if (/Mac OS X/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let browser = "Browser";
+    if (/Edg\//i.test(ua)) browser = "Edge";
+    else if (/OPR\//i.test(ua)) browser = "Opera";
+    else if (/CriOS\//i.test(ua)) browser = "Chrome";
+    else if (/FxiOS\//i.test(ua)) browser = "Firefox";
+    else if (/SamsungBrowser/i.test(ua)) browser = "Samsung";
+    else if (/Chrome\//i.test(ua)) browser = "Chrome";
+    else if (/Firefox\//i.test(ua)) browser = "Firefox";
+    else if (/Safari\//i.test(ua)) browser = "Safari";
+
+    return {
+      browserOs: `${browser} / ${os}`,
+      screen: `${window.screen.width}x${window.screen.height}`
+    };
+  }
+
+  function prefetchVisitorGeo() {
+    if (visitorGeo && visitorGeo.ip) return Promise.resolve(visitorGeo);
+    if (geoPromise) return geoPromise;
+
+    geoPromise = (async () => {
+      let timer;
+      try {
+        const controller = new AbortController();
+        timer = setTimeout(() => controller.abort(), 3000);
+        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
+        const data = await res.json();
+        if (data && data.success !== false && data.ip) {
+          visitorGeo = {
+            ip: data.ip || "",
+            city: data.city || "",
+            region: data.region || "",
+            isp: (data.connection && (data.connection.isp || data.connection.org)) || ""
+          };
+          try { sessionStorage.setItem(VISITOR_INFO_KEY, JSON.stringify(visitorGeo)); } catch {}
+          return visitorGeo;
+        }
+      } catch {} finally {
+        clearTimeout(timer);
+      }
+
+      // ব্যাকআপ: লোকেশন সার্ভিস ব্লক হলে শুধু IP নেওয়ার চেষ্টা
+      try {
+        const res = await fetch("https://api.ipify.org?format=json");
+        const data = await res.json();
+        if (data && data.ip) {
+          visitorGeo = { ip: data.ip, city: "", region: "", isp: "" };
+          try { sessionStorage.setItem(VISITOR_INFO_KEY, JSON.stringify(visitorGeo)); } catch {}
+          return visitorGeo;
+        }
+      } catch {}
+      return { ip: "", city: "", region: "", isp: "" };
+    })();
+
+    return geoPromise;
+  }
+
+  // পেজ লোড হতেই ব্যাকগ্রাউন্ডে একবার IP ও লোকেশন ক্যাশ করে রাখা
+  prefetchVisitorGeo();
+
   function trackEvent(eventName, propertyId = "") {
     if (!CONFIG.APPS_SCRIPT_URL) return;
     if (eventName === "modal_open" && propertyId) {
@@ -1052,6 +1135,39 @@
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
     }
+
+    const dev = getDeviceDetails();
+    const sendLog = (geo) => {
+      fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "log_event",
+          event: eventName,
+          propertyId: propertyId,
+          device: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
+          ref: document.referrer || "direct",
+          ip: geo.ip || "",
+          city: geo.city || "",
+          region: geo.region || "",
+          isp: geo.isp || "",
+          browserOs: dev.browserOs,
+          screen: dev.screen
+        })
+      }).catch(() => {});
+    };
+
+    if (visitorGeo && visitorGeo.ip) {
+      sendLog(visitorGeo);
+    } else if (eventName === "modal_open") {
+      // শেয়ার লিংক (?id=...) সরাসরি খুললেও যেন IP মিস না হয়
+      prefetchVisitorGeo().then(sendLog);
+    } else {
+      sendLog({});
+    }
+  }
     fetch(CONFIG.APPS_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
