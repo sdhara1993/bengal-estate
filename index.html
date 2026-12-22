@@ -1168,19 +1168,6 @@
       sendLog({});
     }
   }
-    fetch(CONFIG.APPS_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "log_event",
-        event: eventName,
-        propertyId: propertyId,
-        device: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
-        ref: document.referrer || "direct"
-      })
-    }).catch(() => {});
-  }
 
   function getSavedIds() {
     try { return JSON.parse(localStorage.getItem("be_saved_ids") || "[]"); }
