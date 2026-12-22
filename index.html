@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bengal Estate - Property Portal</title>
+  <title>Bengal Estate - Verified Land, Flats & Houses in West Bengal</title>
+  <meta name="description" content="Find verified residential plots, agricultural land, flats & houses across West Bengal with direct Call & WhatsApp support." />
+
+  <!-- WhatsApp & Facebook Link Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bengal Estate - Property Portal" />
+  <meta property="og:description" content="Verified direct listings of Land, Flats & Houses across West Bengal. Instant Call & WhatsApp support." />
+  <meta property="og:url" content="https://sdhara1993.github.io/bengal-estate/" />
+  <meta property="og:image" content="https://sdhara1993.github.io/bengal-estate/images/P101_1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0078db" />
   <style>
@@ -12,6 +22,7 @@
       --primary-dark: #005fa8;
       --accent: #16a34a;
       --danger: #dc2626;
+      --gold: #d97706;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -102,7 +113,7 @@
       padding: 28px 16px 34px;
     }
 
-    .hero-inner { max-width: 1100px; margin: 0 auto; }
+    .hero-inner { max-width: 1150px; margin: 0 auto; }
     .hero h1 { font-size: 24px; margin-bottom: 6px; }
     .hero p { font-size: 14px; opacity: 0.92; margin-bottom: 18px; }
 
@@ -111,7 +122,7 @@
       border-radius: 10px;
       padding: 14px;
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      grid-template-columns: 2fr 1fr 1fr 1.15fr 1.1fr auto;
       gap: 10px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.12);
     }
@@ -140,12 +151,19 @@
       padding: 0 16px;
     }
 
-    /* View Tabs (Available / Sold / Saved) */
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .view-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
 
     .tab-btn {
@@ -188,6 +206,35 @@
       gap: 18px;
     }
 
+    /* Map View Panel */
+    .map-panel {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .map-panel.open { display: block; }
+
+    .map-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .map-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     /* Property Card */
     .card {
       background: var(--card);
@@ -204,9 +251,11 @@
       box-shadow: 0 8px 18px rgba(0,0,0,0.08);
     }
 
-    .card.is-sold {
-      opacity: 0.9;
+    .card.is-featured {
+      border: 2px solid #f59e0b;
     }
+
+    .card.is-sold { opacity: 0.9; }
 
     .card-img-wrap {
       position: relative;
@@ -222,10 +271,16 @@
       display: block;
     }
 
-    .badge-cat {
+    .badge-left-stack {
       position: absolute;
       top: 10px;
       left: 10px;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge-cat {
       background: var(--primary);
       color: #fff;
       font-size: 11px;
@@ -235,9 +290,8 @@
       text-transform: uppercase;
     }
 
-    .badge-sold {
-      background: var(--danger);
-    }
+    .badge-sold { background: var(--danger); }
+    .badge-featured { background: var(--gold); color: #fff; }
 
     .badge-type {
       position: absolute;
@@ -263,9 +317,7 @@
       border-radius: 12px;
     }
 
-    .badge-views.new-listing {
-      background: #16a34a;
-    }
+    .badge-views.new-listing { background: #16a34a; }
 
     .photo-count {
       position: absolute;
@@ -328,10 +380,7 @@
       cursor: pointer;
     }
 
-    .meta {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .meta { font-size: 13px; color: var(--muted); }
 
     .seller-row {
       display: flex;
@@ -376,10 +425,7 @@
       gap: 8px;
     }
 
-    .card-footer.sold-footer {
-      grid-template-columns: 1fr;
-    }
-
+    .card-footer.sold-footer { grid-template-columns: 1fr; }
     .btn-call { background: #eff6ff; color: var(--primary); }
     .btn-wa { background: #dcfce7; color: #15803d; }
     .btn-details { background: #f1f5f9; color: var(--text); }
@@ -471,6 +517,19 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      cursor: zoom-in;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      pointer-events: none;
     }
 
     .slider-btn {
@@ -516,26 +575,65 @@
       gap: 6px;
     }
 
-    .modal-id {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
+    .modal-id { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .modal-desc { font-size: 14px; color: #334155; white-space: pre-line; }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+    /* Similar Properties inside Modal */
+    .similar-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .modal-desc {
-      font-size: 14px;
-      color: #334155;
-      white-space: pre-line;
+    .similar-section h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--text);
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 6px;
+    .similar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
     }
 
-    /* Post Property Form Modal */
+    .sim-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .sim-card:hover { border-color: var(--primary); }
+    .sim-price { font-weight: 800; font-size: 14px; color: var(--text); }
+    .sim-title { font-weight: 600; font-size: 13px; color: var(--primary-dark); margin: 2px 0; }
+    .sim-meta { font-size: 11.5px; color: var(--muted); }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    /* Post Property & Converter Modals */
     .post-header {
       background: linear-gradient(135deg, #0078db, #004e92);
       color: #fff;
@@ -559,19 +657,9 @@
       gap: 12px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-    }
+    .field label { font-size: 12px; font-weight: 700; color: #334155; }
 
     .field input,
     .field select,
@@ -593,10 +681,7 @@
       box-shadow: 0 0 0 2px rgba(0, 120, 219, 0.14);
     }
 
-    .field textarea {
-      resize: vertical;
-      min-height: 76px;
-    }
+    .field textarea { resize: vertical; min-height: 76px; }
 
     .form-hint {
       font-size: 12px;
@@ -607,17 +692,8 @@
       border-radius: 7px;
     }
 
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .form-actions .btn {
-      padding: 10px 16px;
-      font-size: 14px;
-    }
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+    .form-actions .btn { padding: 10px 16px; font-size: 14px; }
 
     .result-box {
       display: none;
@@ -627,26 +703,26 @@
       line-height: 1.45;
     }
 
-    .result-box.ok {
-      display: block;
-      background: #dcfce7;
-      border: 1px solid #86efac;
-      color: #14532d;
+    .result-box.ok { display: block; background: #dcfce7; border: 1px solid #86efac; color: #14532d; }
+    .result-box.err { display: block; background: #fee2e2; border: 1px solid #fca5a5; color: #7f1d1d; }
+    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    .conv-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
     }
 
-    .result-box.err {
-      display: block;
-      background: #fee2e2;
-      border: 1px solid #fca5a5;
-      color: #7f1d1d;
+    .conv-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
 
-    .result-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
+    .conv-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .conv-val { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
 
     footer {
       text-align: center;
@@ -658,7 +734,22 @@
       background: #fff;
     }
 
-    @media (max-width: 820px) {
+    /* Large Desktop Modal */
+    @media (min-width: 900px) {
+      #modalBg .modal {
+        max-width: 1080px;
+        width: 92vw;
+        max-height: 94vh;
+      }
+      #modalBg .slider { height: 520px; }
+      #modalBg .modal-body { padding: 24px 28px; gap: 14px; }
+      #modalBg .modal-body h2 { font-size: 24px !important; }
+      #modalBg .price { font-size: 24px; }
+      #modalBg .meta, #modalBg .modal-desc { font-size: 15px; }
+      #modalBg .modal-actions .btn { padding: 10px 18px; font-size: 14px; }
+    }
+
+    @media (max-width: 960px) {
       .filter-box { grid-template-columns: 1fr 1fr; }
       .filter-box input[type="text"] { grid-column: 1 / -1; }
       .filter-box button { grid-column: 1 / -1; }
@@ -667,7 +758,7 @@
     @media (max-width: 480px) {
       .nav-wrap { padding: 10px 12px; }
       .brand { font-size: 18px; }
-      .btn { padding: 7px 11px; font-size: 12px; }
+      .btn { padding: 7px 10px; font-size: 12px; }
       .hero { padding: 20px 12px 24px; }
       .hero h1 { font-size: 20px; }
       .hero p { font-size: 13px; }
@@ -690,6 +781,7 @@
   <div class="nav-wrap">
     <a href="#" class="brand" id="brandName">🏠 Bengal Estate</a>
     <div class="nav-actions">
+      <button id="openConvBtn" class="btn btn-outline" type="button">📐 Area Converter</button>
       <button id="installAppBtn" class="btn btn-install" type="button">📲 Install App</button>
       <button id="postPropBtn" class="btn btn-primary" type="button">+ Post Property</button>
     </div>
@@ -714,8 +806,15 @@
         <option value="House">House</option>
         <option value="Shop">Shop</option>
       </select>
+      <select id="budgetFilter" aria-label="Budget filter">
+        <option value="ALL">All Budgets</option>
+        <option value="0-500000">Under ₹5 Lakh</option>
+        <option value="500000-2000000">₹5 Lakh – ₹20 Lakh</option>
+        <option value="2000000-5000000">₹20 Lakh – ₹50 Lakh</option>
+        <option value="5000000-9999999999">Above ₹50 Lakh</option>
+      </select>
       <select id="sortFilter" aria-label="Sort properties">
-        <option value="DEFAULT">Sort: Latest</option>
+        <option value="DEFAULT">Sort: Featured / Latest</option>
         <option value="LOW">Price: Low to High</option>
         <option value="HIGH">Price: High to Low</option>
       </select>
@@ -725,14 +824,26 @@
 </section>
 
 <main class="container">
-  <div class="view-tabs" role="tablist">
-    <button type="button" class="tab-btn active" id="tabActive" data-tab="ACTIVE">Available (<span id="activeCount">0</span>)</button>
-    <button type="button" class="tab-btn sold-tab" id="tabSold" data-tab="SOLD">Sold Properties (<span id="soldCount">0</span>)</button>
-    <button type="button" class="tab-btn" id="tabSaved" data-tab="SAVED">❤️ Saved (<span id="savedCount">0</span>)</button>
+  <div class="top-controls">
+    <div class="view-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="ACTIVE">Available (<span id="activeCount">0</span>)</button>
+      <button type="button" class="tab-btn sold-tab" data-tab="SOLD">Sold Properties (<span id="soldCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="SAVED">❤️ Saved (<span id="savedCount">0</span>)</button>
+    </div>
+    <button type="button" class="btn btn-outline" id="toggleMapBtn">🗺️ Map View</button>
   </div>
 
   <div class="status-bar">
     <span id="countText">Loading properties...</span>
+  </div>
+
+  <!-- Map View Panel -->
+  <div class="map-panel" id="mapPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>🗺️ Quick Location Directory (Click any property to open Google Maps)</strong>
+      <button type="button" class="btn btn-outline" id="closeMapPanelBtn">Close Map View</button>
+    </div>
+    <div class="map-list" id="mapList"></div>
   </div>
 
   <div class="grid" id="propertyGrid"></div>
@@ -745,11 +856,54 @@
     <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
     <div class="slider" id="sliderWrap">
       <img id="sliderImg" src="" alt="Property Photo" />
+      <span class="zoom-hint">🔍 Click photo to zoom</span>
       <button class="slider-btn slider-prev" id="prevImg" type="button" aria-label="Previous image">&#10094;</button>
       <button class="slider-btn slider-next" id="nextImg" type="button" aria-label="Next image">&#10095;</button>
       <span class="slider-counter" id="sliderCounter"></span>
     </div>
     <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Fullscreen Image Zoom Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen Image">
+  <button class="modal-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+  <button class="slider-btn slider-prev" id="lbPrev" type="button" aria-label="Previous image">&#10094;</button>
+  <img id="lightboxImg" src="" alt="Full screen property photo" />
+  <button class="slider-btn slider-next" id="lbNext" type="button" aria-label="Next image">&#10095;</button>
+</div>
+
+<!-- Area Converter Modal -->
+<div class="modal-bg" id="convModalBg" role="dialog" aria-modal="true" aria-label="West Bengal Land Area Converter">
+  <div class="modal" style="max-width:480px;">
+    <button class="modal-close" id="convModalClose" type="button" aria-label="Close">&times;</button>
+    <div class="post-header">
+      <h2>📐 West Bengal Land Area Converter</h2>
+      <p>1 Satak = 435.6 sq ft • 1 Katha = 720 sq ft • 1 Bigha = 20 Katha</p>
+    </div>
+    <div class="post-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="convValue">Enter Value</label>
+          <input type="number" id="convValue" value="720" min="0" step="any" />
+        </div>
+        <div class="field">
+          <label for="convUnit">Select Unit</label>
+          <select id="convUnit">
+            <option value="sqft">Square Feet (sq ft)</option>
+            <option value="satak">Satak / Decimal</option>
+            <option value="katha">Katha (WB Standard)</option>
+            <option value="bigha">Bigha (20 Katha)</option>
+          </select>
+        </div>
+      </div>
+      <div class="conv-results">
+        <div class="conv-card"><div class="conv-label">Square Feet</div><div class="conv-val" id="resSqft">720</div></div>
+        <div class="conv-card"><div class="conv-label">Satak / Decimal</div><div class="conv-val" id="resSatak">1.65</div></div>
+        <div class="conv-card"><div class="conv-label">Katha</div><div class="conv-val" id="resKatha">1</div></div>
+        <div class="conv-card"><div class="conv-label">Bigha</div><div class="conv-val" id="resBigha">0.05</div></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -770,7 +924,6 @@
             <option value="Rent">Rent</option>
           </select>
         </div>
-
         <div class="field">
           <label for="ppType">Property Type *</label>
           <select id="ppType" required>
@@ -780,12 +933,10 @@
             <option value="Shop">Shop</option>
           </select>
         </div>
-
         <div class="field">
           <label for="ppSellerName">Seller Name *</label>
           <input type="text" id="ppSellerName" placeholder="e.g. Subhankar Dhara" required />
         </div>
-
         <div class="field">
           <label for="ppSellerType">Posted By *</label>
           <select id="ppSellerType" required>
@@ -794,47 +945,38 @@
             <option value="Builder">Builder</option>
           </select>
         </div>
-
         <div class="field full">
           <label for="ppTitle">Property Title *</label>
           <input type="text" id="ppTitle" placeholder="e.g. 3 Katha Road-Side Residential Plot" required />
         </div>
-
         <div class="field full">
           <label for="ppLocation">Location (Area, District) *</label>
           <input type="text" id="ppLocation" placeholder="e.g. Singur, Hooghly" required />
         </div>
-
         <div class="field">
           <label for="ppPrice">Price in ₹ (Numeric) *</label>
           <input type="number" id="ppPrice" min="0" step="1" placeholder="e.g. 1500000" required />
         </div>
-
         <div class="field">
           <label for="ppPriceText">Display Price (Optional)</label>
           <input type="text" id="ppPriceText" placeholder="Auto: ₹15 Lakh" />
         </div>
-
         <div class="field">
           <label for="ppArea">Area / Size *</label>
           <input type="text" id="ppArea" placeholder="e.g. 3 Katha (2160 sq ft)" required />
         </div>
-
         <div class="field">
           <label for="ppPhone">Contact Mobile (10 Digit) *</label>
           <input type="tel" id="ppPhone" placeholder="e.g. 9876543210" required />
         </div>
-
         <div class="field full">
           <label for="ppMapLink">Google Map Link (Optional)</label>
           <input type="url" id="ppMapLink" placeholder="https://maps.google.com/..." />
         </div>
-
         <div class="field full">
           <label for="ppImages">Photo Links (Optional, comma separated)</label>
           <input type="text" id="ppImages" placeholder="https://... , https://..." />
         </div>
-
         <div class="field full">
           <label for="ppDescription">Description</label>
           <textarea id="ppDescription" placeholder="Facing, road width, station distance, floor, amenities..."></textarea>
@@ -860,7 +1002,6 @@
 </footer>
 
 <script>
-  // ================= CONFIGURATION =================
   const CONFIG = {
     BRAND_NAME: "🏠 Bengal Estate",
     SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSNLJ6-GCCVyA-wxxKBPxgCuUC7bfbFCi7kWOQcO-jaYgzqaOm5CzS150gyCWmm_1GaB1ENAiMY9iOV/pub?output=csv",
@@ -876,20 +1017,15 @@
     '</svg>'
   );
 
-  // ================= HELPERS =================
   function escapeHtml(value) {
     return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   function safeUrl(raw) {
     const val = String(raw || "").trim();
-    if (!val) return "";
-    if (/^(javascript|vbscript|data):/i.test(val)) return "";
+    if (!val || /^(javascript|vbscript|data):/i.test(val)) return "";
     return val;
   }
 
@@ -902,20 +1038,13 @@
   function formatIndianPrice(priceNum, category) {
     if (!priceNum || priceNum <= 0) return "Price on Request";
     let text = "";
-    if (priceNum >= 10000000) {
-      text = "₹" + (priceNum / 10000000).toFixed(2).replace(/\.?0+$/, "") + " Cr";
-    } else if (priceNum >= 100000) {
-      text = "₹" + (priceNum / 100000).toFixed(2).replace(/\.?0+$/, "") + " Lakh";
-    } else {
-      text = "₹" + Math.round(priceNum).toLocaleString("en-IN");
-    }
-    if ((category || "").toLowerCase() === "rent") {
-      text += " / month";
-    }
+    if (priceNum >= 10000000) text = "₹" + (priceNum / 10000000).toFixed(2).replace(/\.?0+$/, "") + " Cr";
+    else if (priceNum >= 100000) text = "₹" + (priceNum / 100000).toFixed(2).replace(/\.?0+$/, "") + " Lakh";
+    else text = "₹" + Math.round(priceNum).toLocaleString("en-IN");
+    if ((category || "").toLowerCase() === "rent") text += " / month";
     return text;
   }
 
-  // ================= TRACKING (Google Sheets logs tab) =================
   function trackEvent(eventName, propertyId = "") {
     if (!CONFIG.APPS_SCRIPT_URL) return;
     if (eventName === "modal_open" && propertyId) {
@@ -923,122 +1052,76 @@
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
     }
-
-    const payload = {
-      action: "log_event",
-      event: eventName,
-      propertyId: propertyId,
-      device: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
-      ref: document.referrer || "direct"
-    };
-
     fetch(CONFIG.APPS_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        action: "log_event",
+        event: eventName,
+        propertyId: propertyId,
+        device: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
+        ref: document.referrer || "direct"
+      })
     }).catch(() => {});
   }
 
-  // ================= SAVED / SHORTLIST (localStorage) =================
   function getSavedIds() {
     try { return JSON.parse(localStorage.getItem("be_saved_ids") || "[]"); }
     catch { return []; }
   }
 
-  function isSaved(id) {
-    return getSavedIds().includes(id);
-  }
+  function isSaved(id) { return getSavedIds().includes(id); }
 
   function toggleSave(id) {
     let saved = getSavedIds();
-    const exists = saved.includes(id);
-    if (exists) {
-      saved = saved.filter(x => x !== id);
-    } else {
-      saved.push(id);
-      trackEvent("save_click", id);
-    }
+    if (saved.includes(id)) saved = saved.filter(x => x !== id);
+    else { saved.push(id); trackEvent("save_click", id); }
     localStorage.setItem("be_saved_ids", JSON.stringify(saved));
     updateTabCounts();
     renderProperties();
   }
 
-  // ================= SHARE (Deep link ?id=...) =================
   function shareProperty(p) {
     trackEvent("share_click", p.ID);
     const url = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(p.ID)}`;
     const text = `${p.Title} (${p.Price_Text}) - ${p.Location}\nView details: ${url}`;
-
-    if (navigator.share) {
-      navigator.share({ title: p.Title, text: text, url: url }).catch(() => {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(url)
-        .then(() => alert("Property link copied! You can paste it on WhatsApp."))
-        .catch(() => prompt("Copy this link:", url));
-    } else {
-      prompt("Copy this link:", url);
-    }
+    if (navigator.share) navigator.share({ title: p.Title, text, url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => alert("Link copied! Paste on WhatsApp.")).catch(() => prompt("Copy link:", url));
+    else prompt("Copy link:", url);
   }
 
-  // ================= CSV PARSER =================
   function parseCSV(text) {
     const cleanText = String(text || "").replace(/^\uFEFF/, "");
     const rows = [];
-    let row = [];
-    let val = "";
-    let inQuotes = false;
-
+    let row = [], val = "", inQuotes = false;
     for (let i = 0; i < cleanText.length; i++) {
-      const c = cleanText[i];
-      const next = cleanText[i + 1];
-
+      const c = cleanText[i], next = cleanText[i + 1];
       if (inQuotes) {
-        if (c === '"' && next === '"') {
-          val += '"';
-          i++;
-        } else if (c === '"') {
-          inQuotes = false;
-        } else {
-          val += c;
-        }
+        if (c === '"' && next === '"') { val += '"'; i++; }
+        else if (c === '"') inQuotes = false;
+        else val += c;
       } else {
-        if (c === '"') {
-          inQuotes = true;
-        } else if (c === ",") {
-          row.push(val.trim());
-          val = "";
-        } else if (c === "\n" || (c === "\r" && next === "\n") || c === "\r") {
+        if (c === '"') inQuotes = true;
+        else if (c === ",") { row.push(val.trim()); val = ""; }
+        else if (c === "\n" || (c === "\r" && next === "\n") || c === "\r") {
           if (c === "\r" && next === "\n") i++;
           row.push(val.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
-          row = [];
-          val = "";
-        } else {
-          val += c;
-        }
+          row = []; val = "";
+        } else val += c;
       }
     }
-
     if (val || row.length) {
       row.push(val.trim());
       if (row.some(cell => cell !== "")) rows.push(row);
     }
-
     if (rows.length < 2) return [];
-
     const headers = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g, "_"));
-
     return rows.slice(1).map(r => {
       const obj = {};
-      headers.forEach((h, idx) => {
-        obj[h] = (r[idx] || "").trim();
-      });
-
+      headers.forEach((h, idx) => { obj[h] = (r[idx] || "").trim(); });
       const priceNum = Number(String(obj.price || "").replace(/[^0-9.]/g, "")) || 0;
-      const baseViews = Number(obj.base_views) || 0;
-      const realViews = Number(obj.real_views) || 0;
-
       return {
         ID: obj.id || "",
         Status: obj.status || "",
@@ -1056,7 +1139,8 @@
         Seller_Name: obj.seller_name || "",
         Seller_Type: obj.seller_type || "",
         Verified: (obj.verified || "").toLowerCase() === "yes",
-        Display_Views: baseViews + realViews
+        Featured: (obj.featured || "").toLowerCase() === "yes",
+        Display_Views: (Number(obj.base_views) || 0) + (Number(obj.real_views) || 0)
       };
     });
   }
@@ -1073,25 +1157,19 @@
     const defaults = ["Land", "Flat", "House", "Shop"];
     const seen = new Set(defaults.map(d => d.toLowerCase()));
     const options = [...defaults];
-
     properties.forEach(p => {
       if (p.Type && !seen.has(p.Type.toLowerCase())) {
         seen.add(p.Type.toLowerCase());
         options.push(p.Type);
       }
     });
-
     select.innerHTML = '<option value="ALL">All Types</option>' +
       options.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-
-    if ([...select.options].some(opt => opt.value === current)) {
-      select.value = current;
-    }
+    if ([...select.options].some(opt => opt.value === current)) select.value = current;
   }
 
-  // ================= APP STATE =================
-  let allProperties = []; // Active + Sold
-  let currentTab = "ACTIVE"; // ACTIVE | SOLD | SAVED
+  let allProperties = [];
+  let currentTab = "ACTIVE";
   let currentImages = [];
   let currentImgIdx = 0;
 
@@ -1100,27 +1178,21 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 
   function updateTabCounts() {
-    const activeCnt = allProperties.filter(p => p.Status.toLowerCase() === "active").length;
-    const soldCnt = allProperties.filter(p => p.Status.toLowerCase() === "sold").length;
+    document.getElementById("activeCount").textContent = allProperties.filter(p => p.Status.toLowerCase() === "active").length;
+    document.getElementById("soldCount").textContent = allProperties.filter(p => p.Status.toLowerCase() === "sold").length;
     const savedIds = getSavedIds();
-    const savedCnt = allProperties.filter(p => savedIds.includes(p.ID)).length;
-
-    document.getElementById("activeCount").textContent = activeCnt;
-    document.getElementById("soldCount").textContent = soldCnt;
-    document.getElementById("savedCount").textContent = savedCnt;
+    document.getElementById("savedCount").textContent = allProperties.filter(p => savedIds.includes(p.ID)).length;
   }
 
   function checkDeepLink() {
-    const params = new URLSearchParams(window.location.search);
-    const propId = params.get("id");
+    const propId = new URLSearchParams(window.location.search).get("id");
     if (!propId) return;
     const found = allProperties.find(p => p.ID.toLowerCase() === propId.toLowerCase());
     if (found) openModal(found);
   }
 
   function applyCsvText(text) {
-    const parsed = parseCSV(text);
-    allProperties = parsed.filter(p => {
+    allProperties = parseCSV(text).filter(p => {
       const st = p.Status.toLowerCase();
       return st === "active" || st === "sold";
     });
@@ -1132,33 +1204,19 @@
 
   async function loadData(isManualRetry = false) {
     const baseUrl = (CONFIG.SHEET_CSV_URL || "").trim();
-    if (!baseUrl) {
-      document.getElementById("countText").textContent = "0 properties";
-      return;
-    }
-
-    const fetchUrl = isManualRetry
-      ? baseUrl + (baseUrl.includes("?") ? "&" : "?") + "t=" + Date.now()
-      : baseUrl;
-
+    if (!baseUrl) return;
+    const fetchUrl = isManualRetry ? baseUrl + (baseUrl.includes("?") ? "&" : "?") + "t=" + Date.now() : baseUrl;
     try {
       const res = await fetch(fetchUrl);
-      if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText || ""}`.trim());
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
-      if (/^\s*<!doctype html|^\s*<html/i.test(text)) {
-        throw new Error("HTML page returned instead of CSV. Check Publish to web format.");
-      }
+      if (/^\s*<!doctype html|^\s*<html/i.test(text)) throw new Error("HTML returned instead of CSV.");
       applyCsvText(text);
     } catch (err) {
-      const isFileProtocol = window.location.protocol === "file:";
       document.getElementById("countText").textContent = "0 properties";
       document.getElementById("propertyGrid").innerHTML = `
         <div class="empty-state">
           <p style="font-weight:700;font-size:16px;margin-bottom:6px;color:#0f172a;">Unable to load property listings</p>
-          ${isFileProtocol
-            ? `<p style="font-size:13px;margin-bottom:8px;color:#92400e;"><strong>Tip:</strong> Open via <strong>GitHub Pages</strong> or a local server (<code>python -m http.server 8000</code>) instead of <code>file://</code>.</p>`
-            : `<p style="font-size:13px;margin-bottom:8px;">Please check your internet connection and try again.</p>`
-          }
           <div class="diag-box">${escapeHtml(err.message || String(err))}</div>
           <div class="empty-actions">
             <button class="btn btn-primary" type="button" id="retryBtn">↻ Retry</button>
@@ -1166,9 +1224,7 @@
           </div>
         </div>`;
       document.getElementById("retryBtn").addEventListener("click", () => loadData(true));
-      document.getElementById("loadLocalBtn").addEventListener("click", () => {
-        document.getElementById("localCsvInput").click();
-      });
+      document.getElementById("loadLocalBtn").addEventListener("click", () => document.getElementById("localCsvInput").click());
     }
   }
 
@@ -1181,12 +1237,45 @@
     e.target.value = "";
   });
 
+  function renderMapDirectory(list) {
+    const mapList = document.getElementById("mapList");
+    const withMap = list.filter(p => p.Map_Link);
+    if (!withMap.length) {
+      mapList.innerHTML = `<div style="color:#64748b;font-size:13px;">No map links available for the current filter.</div>`;
+      return;
+    }
+    mapList.innerHTML = withMap.map(p => `
+      <div class="map-item">
+        <div style="font-weight:700;font-size:14px;color:#005fa8;">${escapeHtml(p.Title)}</div>
+        <div style="font-size:12px;color:#64748b;">📍 ${escapeHtml(p.Location)} • <strong>${escapeHtml(p.Price_Text)}</strong></div>
+        <div style="display:flex;gap:6px;margin-top:4px;">
+          <a href="${escapeHtml(p.Map_Link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:5px 10px;font-size:12px;">🗺️ Open Map</a>
+          <button type="button" class="btn btn-outline map-det-btn" data-id="${escapeHtml(p.ID)}" style="padding:5px 10px;font-size:12px;">Details</button>
+        </div>
+      </div>
+    `).join("");
+
+    mapList.querySelectorAll(".map-det-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = allProperties.find(x => x.ID === btn.dataset.id);
+        if (item) openModal(item);
+      });
+    });
+  }
+
   function renderProperties() {
     const q = document.getElementById("searchInput").value.toLowerCase().trim();
     const cat = document.getElementById("categoryFilter").value;
     const type = document.getElementById("typeFilter").value;
+    const budget = document.getElementById("budgetFilter").value;
     const sort = document.getElementById("sortFilter").value;
     const savedIds = getSavedIds();
+
+    let minB = 0, maxB = Infinity;
+    if (budget !== "ALL") {
+      const parts = budget.split("-").map(Number);
+      minB = parts[0]; maxB = parts[1];
+    }
 
     const list = allProperties.filter(p => {
       const st = p.Status.toLowerCase();
@@ -1195,25 +1284,29 @@
       if (currentTab === "SAVED" && !savedIds.includes(p.ID)) return false;
 
       const hay = `${p.ID} ${p.Title} ${p.Location} ${p.Type} ${p.Description} ${p.Seller_Name}`.toLowerCase();
-      const matchQ = !q || hay.includes(q);
-      const matchCat = cat === "ALL" || p.Category.toLowerCase() === cat.toLowerCase();
-      const matchType = type === "ALL" || p.Type.toLowerCase() === type.toLowerCase();
-      return matchQ && matchCat && matchType;
+      if (q && !hay.includes(q)) return false;
+      if (cat !== "ALL" && p.Category.toLowerCase() !== cat.toLowerCase()) return false;
+      if (type !== "ALL" && p.Type.toLowerCase() !== type.toLowerCase()) return false;
+      if (budget !== "ALL" && (p.Price < minB || p.Price > maxB)) return false;
+      return true;
     });
 
     if (sort === "LOW") list.sort((a, b) => a.Price - b.Price);
-    if (sort === "HIGH") list.sort((a, b) => b.Price - a.Price);
+    else if (sort === "HIGH") list.sort((a, b) => b.Price - a.Price);
+    else list.sort((a, b) => (b.Featured ? 1 : 0) - (a.Featured ? 1 : 0));
 
     const label = currentTab === "SOLD" ? "sold" : currentTab === "SAVED" ? "saved" : "available";
     document.getElementById("countText").textContent =
       `Showing ${list.length} ${label} ${list.length === 1 ? "property" : "properties"}`;
+
+    renderMapDirectory(list);
 
     const grid = document.getElementById("propertyGrid");
     grid.innerHTML = "";
 
     if (!list.length) {
       const emptyMsg = currentTab === "SAVED"
-        ? "No saved properties yet. Tap ❤️ Save on any listing to shortlist it."
+        ? "No saved properties yet. Tap 🤍 on any listing to shortlist it."
         : currentTab === "SOLD"
         ? "No sold properties listed yet."
         : "No matching properties found.";
@@ -1231,13 +1324,14 @@
         : `<span class="badge-views new-listing">✨ New Listing</span>`;
 
       const card = document.createElement("div");
-      card.className = "card" + (sold ? " is-sold" : "");
+      card.className = "card" + (sold ? " is-sold" : "") + (p.Featured && !sold ? " is-featured" : "");
       card.innerHTML = `
         <div class="card-img-wrap">
           <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(p.Title)}" loading="lazy" />
-          ${sold
-            ? `<span class="badge-cat badge-sold">SOLD</span>`
-            : (p.Category ? `<span class="badge-cat">${escapeHtml(p.Category)}</span>` : "")}
+          <div class="badge-left-stack">
+            ${sold ? `<span class="badge-cat badge-sold">SOLD</span>` : (p.Category ? `<span class="badge-cat">${escapeHtml(p.Category)}</span>` : "")}
+            ${p.Featured && !sold ? `<span class="badge-cat badge-featured">⭐ Featured</span>` : ""}
+          </div>
           ${p.Type ? `<span class="badge-type">${escapeHtml(p.Type)}</span>` : ""}
           ${!sold ? viewBadge : ""}
           ${imgs.length > 1 ? `<span class="photo-count">📷 ${imgs.length}</span>` : ""}
@@ -1272,25 +1366,12 @@
       `;
 
       const imgEl = card.querySelector("img");
-      imgEl.addEventListener("error", () => {
-        if (!imgEl.dataset.fallback) {
-          imgEl.dataset.fallback = "1";
-          imgEl.src = NO_IMAGE;
-        }
-      });
-
+      imgEl.addEventListener("error", () => { if (!imgEl.dataset.fallback) { imgEl.dataset.fallback = "1"; imgEl.src = NO_IMAGE; } });
       card.querySelector(".card-img-wrap").addEventListener("click", () => openModal(p));
       card.querySelector(".title").addEventListener("click", () => openModal(p));
       card.querySelector(".btn-details").addEventListener("click", () => openModal(p));
-      card.querySelector(".btn-save").addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleSave(p.ID);
-      });
-      card.querySelector(".btn-share").addEventListener("click", (e) => {
-        e.stopPropagation();
-        shareProperty(p);
-      });
-
+      card.querySelector(".btn-save").addEventListener("click", (e) => { e.stopPropagation(); toggleSave(p.ID); });
+      card.querySelector(".btn-share").addEventListener("click", (e) => { e.stopPropagation(); shareProperty(p); });
       const callBtn = card.querySelector(".btn-call");
       if (callBtn) callBtn.addEventListener("click", () => trackEvent("call_click", p.ID));
       const waBtn = card.querySelector(".btn-wa");
@@ -1300,16 +1381,15 @@
     });
   }
 
-  // ================= DETAILS MODAL & SLIDER =================
+  // ================= DETAILS MODAL, SLIDER & LIGHTBOX =================
   const modalBg = document.getElementById("modalBg");
   const sliderImg = document.getElementById("sliderImg");
   const sliderCounter = document.getElementById("sliderCounter");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
 
   sliderImg.addEventListener("error", () => {
-    if (!sliderImg.dataset.fallback) {
-      sliderImg.dataset.fallback = "1";
-      sliderImg.src = NO_IMAGE;
-    }
+    if (!sliderImg.dataset.fallback) { sliderImg.dataset.fallback = "1"; sliderImg.src = NO_IMAGE; }
   });
 
   function openModal(p) {
@@ -1321,6 +1401,12 @@
     const sold = p.Status.toLowerCase() === "sold";
     const saved = isSaved(p.ID);
     const waMsg = encodeURIComponent(`Hi, I am interested in Property ${p.ID}: ${p.Title} (${p.Location})`);
+
+    // Find up to 3 similar active properties
+    const similar = allProperties
+      .filter(x => x.ID !== p.ID && x.Status.toLowerCase() === "active" && (x.Type === p.Type || x.Location === p.Location))
+      .sort((a, b) => Math.abs(a.Price - p.Price) - Math.abs(b.Price - p.Price))
+      .slice(0, 3);
 
     document.getElementById("modalBody").innerHTML = `
       <div class="modal-top">
@@ -1344,6 +1430,19 @@
         <button type="button" class="btn btn-outline" id="modalShareBtn">🔗 Share</button>
         <button type="button" class="btn btn-outline" id="modalSaveBtn">${saved ? "❤️ Saved" : "🤍 Save"}</button>
       </div>
+      ${similar.length ? `
+        <div class="similar-section">
+          <h3>Similar Properties</h3>
+          <div class="similar-grid">
+            ${similar.map(s => `
+              <div class="sim-card" data-id="${escapeHtml(s.ID)}">
+                <div class="sim-price">${escapeHtml(s.Price_Text)}</div>
+                <div class="sim-title">${escapeHtml(s.Title)}</div>
+                <div class="sim-meta">📍 ${escapeHtml(s.Location)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>` : ""}
     `;
 
     const mCall = document.getElementById("modalCallBtn");
@@ -1359,23 +1458,34 @@
       document.getElementById("modalSaveBtn").textContent = isSaved(p.ID) ? "❤️ Saved" : "🤍 Save";
     });
 
+    document.querySelectorAll(".sim-card").forEach(el => {
+      el.addEventListener("click", () => {
+        const nextProp = allProperties.find(x => x.ID === el.dataset.id);
+        if (nextProp) openModal(nextProp);
+      });
+    });
+
     modalBg.classList.add("open");
     document.body.style.overflow = "hidden";
   }
 
   function closeModal() {
     modalBg.classList.remove("open");
-    if (!postModalBg.classList.contains("open")) {
+    if (!postModalBg.classList.contains("open") && !convModalBg.classList.contains("open")) {
       document.body.style.overflow = "";
     }
   }
 
   function updateSlider() {
     delete sliderImg.dataset.fallback;
-    sliderImg.src = currentImages[currentImgIdx] || NO_IMAGE;
+    const src = currentImages[currentImgIdx] || NO_IMAGE;
+    sliderImg.src = src;
+    lightboxImg.src = src;
     const multi = currentImages.length > 1;
     document.getElementById("prevImg").style.display = multi ? "block" : "none";
     document.getElementById("nextImg").style.display = multi ? "block" : "none";
+    document.getElementById("lbPrev").style.display = multi ? "block" : "none";
+    document.getElementById("lbNext").style.display = multi ? "block" : "none";
     sliderCounter.style.display = multi ? "inline-block" : "none";
     sliderCounter.textContent = `${currentImgIdx + 1} / ${currentImages.length}`;
   }
@@ -1392,32 +1502,65 @@
     updateSlider();
   }
 
+  sliderImg.addEventListener("click", () => lightbox.classList.add("open"));
+  document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+  document.getElementById("lbPrev").addEventListener("click", (e) => { e.stopPropagation(); prevSlide(); });
+  document.getElementById("lbNext").addEventListener("click", (e) => { e.stopPropagation(); nextSlide(); });
+
   document.getElementById("prevImg").addEventListener("click", prevSlide);
   document.getElementById("nextImg").addEventListener("click", nextSlide);
   document.getElementById("modalClose").addEventListener("click", closeModal);
-  modalBg.addEventListener("click", (e) => {
-    if (e.target === modalBg) closeModal();
-  });
+  modalBg.addEventListener("click", (e) => { if (e.target === modalBg) closeModal(); });
 
-  // Mobile Touch Swipe
   let touchStartX = 0;
-  const sliderWrap = document.getElementById("sliderWrap");
-  sliderWrap.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-  sliderWrap.addEventListener("touchend", (e) => {
+  document.getElementById("sliderWrap").addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.getElementById("sliderWrap").addEventListener("touchend", (e) => {
     const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 40) {
-      if (diff < 0) nextSlide();
-      else prevSlide();
-    }
+    if (Math.abs(diff) > 40) { if (diff < 0) nextSlide(); else prevSlide(); }
   }, { passive: true });
+
+  // ================= AREA CONVERTER =================
+  const convModalBg = document.getElementById("convModalBg");
+  function updateConverter() {
+    const val = Number(document.getElementById("convValue").value) || 0;
+    const unit = document.getElementById("convUnit").value;
+    let sqft = val;
+    if (unit === "satak") sqft = val * 435.6;
+    else if (unit === "katha") sqft = val * 720;
+    else if (unit === "bigha") sqft = val * 14400;
+
+    const fmt = (n) => Number(n.toFixed(2)).toLocaleString("en-IN");
+    document.getElementById("resSqft").textContent = fmt(sqft);
+    document.getElementById("resSatak").textContent = fmt(sqft / 435.6);
+    document.getElementById("resKatha").textContent = fmt(sqft / 720);
+    document.getElementById("resBigha").textContent = fmt(sqft / 14400);
+  }
+
+  document.getElementById("openConvBtn").addEventListener("click", () => {
+    updateConverter();
+    convModalBg.classList.add("open");
+    document.body.style.overflow = "hidden";
+  });
+  document.getElementById("convModalClose").addEventListener("click", () => {
+    convModalBg.classList.remove("open");
+    document.body.style.overflow = "";
+  });
+  convModalBg.addEventListener("click", (e) => {
+    if (e.target === convModalBg) { convModalBg.classList.remove("open"); document.body.style.overflow = ""; }
+  });
+  document.getElementById("convValue").addEventListener("input", updateConverter);
+  document.getElementById("convUnit").addEventListener("change", updateConverter);
+
+  // ================= MAP VIEW TOGGLE =================
+  const mapPanel = document.getElementById("mapPanel");
+  document.getElementById("toggleMapBtn").addEventListener("click", () => mapPanel.classList.toggle("open"));
+  document.getElementById("closeMapPanelBtn").addEventListener("click", () => mapPanel.classList.remove("open"));
 
   // ================= POST PROPERTY MODAL =================
   const postModalBg = document.getElementById("postModalBg");
   const postForm = document.getElementById("postPropertyForm");
   const ppSubmitBtn = document.getElementById("ppSubmitBtn");
-  const ppCopyBtn = document.getElementById("ppCopyBtn");
   const ppResultBox = document.getElementById("ppResultBox");
   const ppPriceInput = document.getElementById("ppPrice");
   const ppCategoryInput = document.getElementById("ppCategory");
@@ -1425,37 +1568,24 @@
 
   function updateAutoPriceHint() {
     const num = Number(ppPriceInput.value) || 0;
-    ppPriceTextInput.placeholder = num > 0
-      ? "Auto: " + formatIndianPrice(num, ppCategoryInput.value)
-      : "Auto: ₹15 Lakh";
+    ppPriceTextInput.placeholder = num > 0 ? "Auto: " + formatIndianPrice(num, ppCategoryInput.value) : "Auto: ₹15 Lakh";
   }
   ppPriceInput.addEventListener("input", updateAutoPriceHint);
   ppCategoryInput.addEventListener("change", updateAutoPriceHint);
 
-  function openPostModal() {
-    const externalForm = safeUrl(CONFIG.POST_PROPERTY_FORM_URL);
-    if (externalForm) {
-      window.open(externalForm, "_blank", "noopener,noreferrer");
-      return;
-    }
+  function closePostModal() {
+    postModalBg.classList.remove("open");
+    if (!modalBg.classList.contains("open")) document.body.style.overflow = "";
+  }
+
+  document.getElementById("postPropBtn").addEventListener("click", () => {
     ppResultBox.className = "result-box";
     ppResultBox.innerHTML = "";
     postModalBg.classList.add("open");
     document.body.style.overflow = "hidden";
-  }
-
-  function closePostModal() {
-    postModalBg.classList.remove("open");
-    if (!modalBg.classList.contains("open")) {
-      document.body.style.overflow = "";
-    }
-  }
-
-  document.getElementById("postPropBtn").addEventListener("click", openPostModal);
-  document.getElementById("postModalClose").addEventListener("click", closePostModal);
-  postModalBg.addEventListener("click", (e) => {
-    if (e.target === postModalBg) closePostModal();
   });
+  document.getElementById("postModalClose").addEventListener("click", closePostModal);
+  postModalBg.addEventListener("click", (e) => { if (e.target === postModalBg) closePostModal(); });
 
   function collectPostData() {
     const category = document.getElementById("ppCategory").value;
@@ -1470,33 +1600,22 @@
     const area = document.getElementById("ppArea").value.trim();
     const phoneDigits = document.getElementById("ppPhone").value.replace(/\D/g, "");
     const mapLink = safeUrl(document.getElementById("ppMapLink").value);
-    const images = document.getElementById("ppImages").value
-      .split(",").map(s => safeUrl(s)).filter(Boolean).join(", ");
+    const images = document.getElementById("ppImages").value.split(",").map(s => safeUrl(s)).filter(Boolean).join(", ");
     const description = document.getElementById("ppDescription").value.trim();
 
     if (!sellerName) return { error: "Please enter Seller Name." };
     if (!title) return { error: "Please enter Property Title." };
-    if (!location) return { error: "Please enter Location (Area, District)." };
+    if (!location) return { error: "Please enter Location." };
     if (!priceRaw || isNaN(priceNum) || priceNum < 0) return { error: "Please enter a valid numeric Price." };
-    if (!area) return { error: "Please enter Property Area / Size." };
+    if (!area) return { error: "Please enter Area / Size." };
     if (phoneDigits.length < 10) return { error: "Please enter a valid 10-digit mobile number." };
-
-    const phone = phoneDigits.length === 10 ? "91" + phoneDigits : phoneDigits;
 
     return {
       data: {
-        Category: category,
-        Type: type,
-        Seller_Name: sellerName,
-        Seller_Type: sellerType,
-        Title: title,
-        Location: location,
-        Price: priceNum,
-        Price_Text: priceText,
-        Area: area,
-        Images: images,
-        Map_Link: mapLink,
-        Phone: phone,
+        Category: category, Type: type, Seller_Name: sellerName, Seller_Type: sellerType,
+        Title: title, Location: location, Price: priceNum, Price_Text: priceText,
+        Area: area, Images: images, Map_Link: mapLink,
+        Phone: phoneDigits.length === 10 ? "91" + phoneDigits : phoneDigits,
         Description: description
       }
     };
@@ -1506,43 +1625,34 @@
     return [
       "*New Property Submission*",
       `Seller: ${d.Seller_Name} (${d.Seller_Type})`,
-      `Category: ${d.Category}`,
-      `Type: ${d.Type}`,
+      `Category: ${d.Category} | Type: ${d.Type}`,
       `Title: ${d.Title}`,
       `Location: ${d.Location}`,
       `Price: ${d.Price_Text} (${d.Price})`,
       `Area: ${d.Area}`,
       `Contact: +${d.Phone}`,
       d.Map_Link ? `Map: ${d.Map_Link}` : "",
-      d.Images ? `Images: ${d.Images}` : "",
-      d.Description ? `Description: ${d.Description}` : "",
-      "",
-      "_(Sending property photos in this WhatsApp chat)_"
+      d.Description ? `Description: ${d.Description}` : ""
     ].filter(Boolean).join("\n");
   }
 
-  function showFormError(msg) {
-    ppResultBox.className = "result-box err";
-    ppResultBox.textContent = msg;
-  }
-
-  ppCopyBtn.addEventListener("click", async () => {
+  document.getElementById("ppCopyBtn").addEventListener("click", async () => {
     const res = collectPostData();
-    if (res.error) return showFormError(res.error);
+    if (res.error) { ppResultBox.className = "result-box err"; ppResultBox.textContent = res.error; return; }
     try {
       await navigator.clipboard.writeText(formatListingMessage(res.data));
       ppResultBox.className = "result-box ok";
-      ppResultBox.textContent = "Details copied! You can paste them in WhatsApp or SMS.";
+      ppResultBox.textContent = "Details copied! You can paste them on WhatsApp.";
     } catch {
-      showFormError("Clipboard access denied.");
+      ppResultBox.className = "result-box err";
+      ppResultBox.textContent = "Clipboard access denied.";
     }
   });
 
   postForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const res = collectPostData();
-    if (res.error) return showFormError(res.error);
-
+    if (res.error) { ppResultBox.className = "result-box err"; ppResultBox.textContent = res.error; return; }
     const d = res.data;
     const waUrl = `https://wa.me/${CONFIG.DEFAULT_PHONE}?text=${encodeURIComponent(formatListingMessage(d))}`;
 
@@ -1562,28 +1672,20 @@
         ppResultBox.className = "result-box ok";
         ppResultBox.innerHTML = `
           <strong>Submission received${out.id ? ` (ID: ${escapeHtml(out.id)})` : ""}!</strong>
-          Your listing will go live after verification. Tap below to send property photos:
-          <div class="result-actions">
-            <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success">💬 Send Photos on WhatsApp</a>
-          </div>
+          Your listing will go live after verification. Tap below to send photos:
+          <div class="result-actions"><a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success">💬 Send Photos on WhatsApp</a></div>
         `;
         postForm.reset();
         updateAutoPriceHint();
       } catch (err) {
         ppResultBox.className = "result-box err";
-        ppResultBox.innerHTML = `
-          Direct submit failed (${escapeHtml(err.message || "Error")}). Please send via WhatsApp:
-          <div class="result-actions">
-            <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success">💬 Open WhatsApp</a>
-          </div>
-        `;
+        ppResultBox.innerHTML = `Direct submit failed. Please send via WhatsApp: <div class="result-actions"><a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success">💬 Open WhatsApp</a></div>`;
       } finally {
         ppSubmitBtn.disabled = false;
         ppSubmitBtn.textContent = "📤 Submit Property for Review";
       }
       return;
     }
-
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
@@ -1597,7 +1699,7 @@
     });
   });
 
-  ["searchInput", "categoryFilter", "typeFilter", "sortFilter"].forEach(id => {
+  ["searchInput", "categoryFilter", "typeFilter", "budgetFilter", "sortFilter"].forEach(id => {
     document.getElementById(id).addEventListener("input", renderProperties);
   });
 
@@ -1605,38 +1707,37 @@
     document.getElementById("searchInput").value = "";
     document.getElementById("categoryFilter").value = "ALL";
     document.getElementById("typeFilter").value = "ALL";
+    document.getElementById("budgetFilter").value = "ALL";
     document.getElementById("sortFilter").value = "DEFAULT";
     renderProperties();
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (postModalBg.classList.contains("open")) closePostModal();
+      if (lightbox.classList.contains("open")) lightbox.classList.remove("open");
+      else if (convModalBg.classList.contains("open")) { convModalBg.classList.remove("open"); document.body.style.overflow = ""; }
+      else if (postModalBg.classList.contains("open")) closePostModal();
       else if (modalBg.classList.contains("open")) closeModal();
     }
-    if (!modalBg.classList.contains("open")) return;
-    if (e.key === "ArrowLeft") prevSlide();
-    if (e.key === "ArrowRight") nextSlide();
+    if (modalBg.classList.contains("open") || lightbox.classList.contains("open")) {
+      if (e.key === "ArrowLeft") prevSlide();
+      if (e.key === "ArrowRight") nextSlide();
+    }
   });
 
   loadData();
 
-  // ================= PWA & INSTALL BUTTON =================
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
 
   let deferredPrompt;
   const installBtn = document.getElementById("installAppBtn");
-
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
     installBtn.style.display = "inline-flex";
   });
-
   installBtn.addEventListener("click", async () => {
     if (!deferredPrompt) return;
     deferredPrompt.prompt();
@@ -1644,11 +1745,7 @@
     if (outcome === "accepted") installBtn.style.display = "none";
     deferredPrompt = null;
   });
-
-  window.addEventListener("appinstalled", () => {
-    installBtn.style.display = "none";
-    deferredPrompt = null;
-  });
+  window.addEventListener("appinstalled", () => { installBtn.style.display = "none"; deferredPrompt = null; });
 </script>
 </body>
 </html>
