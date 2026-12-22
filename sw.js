@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bengal-estate-v1';
+const CACHE_NAME = 'bengal-estate-v3';
 const ASSETS = [
   './',
   './index.html',
